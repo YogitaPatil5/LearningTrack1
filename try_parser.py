@@ -6,10 +6,17 @@ Usage:
 """
 
 import sys
+from pathlib import Path
 
 from txn_parser import parse_transactions
 
-path = sys.argv[1] if len(sys.argv) > 1 else "data/sample_transactions.csv"
+# Find the sample file next to this script, so it works from any folder.
+SAMPLE = Path(__file__).resolve().parent / "data" / "sample_transactions.csv"
+
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else SAMPLE
+
+if not path.exists():
+    sys.exit(f"File not found: {path}")
 
 txns = parse_transactions(path)
 
